@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年中央财经大学 国际中文教育硕士招生</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --primary: #8B1A1A;
+  --primary-light: #B22222;
+  --primary-dark: #5C0E0E;
+  --accent: #1B3A5C;
+  --accent-light: #2E5C8A;
+  --gold: #D4A843;
+  --gold-light: #E8C86A;
+  --bg: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #666;
+  --text-muted: #999;
+  --border: #E8E8E8;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 40px rgba(0,0,0,0.15);
+  --radius: 16px;
+  --glass: rgba(255,255,255,0.75);
+  --glass-border: rgba(255,255,255,0.3);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0F1117;
+  --bg-card: #1A1D27;
+  --text: #E8E8E8;
+  --text-light: #AAA;
+  --text-muted: #777;
+  --border: #2A2D37;
+  --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  --shadow-hover: 0 8px 40px rgba(0,0,0,0.5);
+  --glass: rgba(26,29,39,0.85);
+  --glass-border: rgba(255,255,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 2rem;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+  flex-wrap: nowrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 24px;
+  background: var(--border);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+[data-theme="dark"] .theme-toggle::after {
+  transform: translateX(20px);
+  background: var(--gold);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: var(--transition);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 30%, var(--accent) 70%, var(--accent-light) 100%);
+  overflow: hidden;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-particles .particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50px;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero h1 .highlight {
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--primary-dark);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212,168,67,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  margin-top: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
+  color: #fff;
+}
+
+.hero-stat .number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  display: block;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero-stat .label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: 0.3rem;
+}
+
+/* ============================================
+   SECTIONS COMMON
+   ============================================ */
+.section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+
+.section-header p {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   OVERVIEW (学院概况)
+   ============================================ */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.overview-text {
+  padding: 2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.overview-text h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.overview-text p {
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.feature-tag {
+  padding: 0.4rem 1rem;
+  background: linear-gradient(135deg, rgba(139,26,26,0.08), rgba(27,58,92,0.08));
+  color: var(--primary);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(139,26,26,0.15);
+}
+
+.key-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.key-number-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.key-number-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.key-number-card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.key-number-card .value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+
+.key-number-card .desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ============================================
+   FACULTY (师资团队)
+   ============================================ */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.faculty-card {
+  perspective: 1000px;
+  height: 320px;
+  cursor: pointer;
+}
+
+.faculty-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.faculty-card:hover .faculty-card-inner,
+.faculty-card.flipped .faculty-card-inner {
+  transform: rotateY(180deg);
+}
+
+.faculty-front, .faculty-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.faculty-front {
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.faculty-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.faculty-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  opacity: 0.5;
+}
+
+.faculty-front h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.faculty-front .title {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.faculty-front .role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.faculty-front .hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  opacity: 0.6;
+}
+
+.faculty-back {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  transform: rotateY(180deg);
+  padding: 2rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.faculty-back h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.faculty-back .info-item {
+  margin-bottom: 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.faculty-back .info-label {
+  font-weight: 600;
+  color: var(--gold-light);
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.15rem;
+}
+
+/* ============================================
+   ADMISSION DATA (招生数据)
+   ============================================ */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.chart-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.chart-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.chart-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.chart-card .chart-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.chart-card canvas {
+  max-height: 280px;
+}
+
+.data-highlight-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.data-highlight {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.data-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+}
+
+.data-highlight .big-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.data-highlight .big-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ============================================
+   EXAM GUIDE (考试指南)
+   ============================================ */
+.exam-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.exam-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.exam-card-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+}
+
+.exam-card-header h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.exam-card-header .subtitle {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.accordion {
+  border-top: 1px solid var(--border);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion-btn {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: var(--transition);
+  text-align: left;
+}
+
+.accordion-btn:hover {
+  background: rgba(139,26,26,0.04);
+}
+
+.accordion-btn .arrow {
+  transition: transform 0.3s ease;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.accordion-item.open .accordion-btn .arrow {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.accordion-body {
+  padding: 0 2rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.accordion-body ul {
+  list-style: none;
+  padding: 0;
+}
+
+.accordion-body li {
+  padding: 0.3rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.accordion-body li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.books-section {
+  margin-top: 2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.books-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.book-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(139,26,26,0.03), rgba(27,58,92,0.03));
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.book-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.book-info h4 {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.book-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.radar-section {
+  margin-top: 2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.radar-section h3 {
+  margin-bottom: 1.5rem;
+}
+
+.radar-section canvas {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   TUIMIAN (推免专区)
+   ============================================ */
+.tuimian-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--primary), var(--gold));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.3rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--bg);
+  transform: translateX(-5px);
+}
+
+.timeline-item h4 {
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-item .time {
+  font-size: 0.8rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-item p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.tuimian-info {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.tuimian-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.tuimian-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.tuimian-table th, .tuimian-table td {
+  padding: 0.8rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.tuimian-table th {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 600;
+}
+
+.tuimian-table tr:hover {
+  background: rgba(139,26,26,0.03);
+}
+
+.condition-list {
+  list-style: none;
+}
+
+.condition-list li {
+  padding: 0.6rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border);
+}
+
+.condition-list li:last-child {
+  border-bottom: none;
+}
+
+.condition-list li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ============================================
+   EMPLOYMENT (就业与发展)
+   ============================================ */
+.employment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.employment-highlight {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: var(--radius);
+  padding: 3rem;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.employment-highlight .big-rate {
+  font-size: 5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--gold-light), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.employment-highlight p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+.employment-chart-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.employment-chart-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.career-path {
+  margin-top: 2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.career-path h3 {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.path-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 1rem;
+}
+
+.path-steps::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: 60px;
+  right: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--gold), var(--accent));
+  border-radius: 3px;
+}
+
+.path-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  flex: 1;
+}
+
+.path-step .step-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 3px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.path-step h4 {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.path-step p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 120px;
+}
+
+/* ============================================
+   CONFUCIUS INSTITUTES (合作孔院)
+   ============================================ */
+.confucius-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.world-map-container {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.world-map-svg {
+  width: 100%;
+  max-width: 500px;
+}
+
+.map-dot {
+  fill: var(--primary);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { r: 6; opacity: 1; }
+  50% { r: 10; opacity: 0.6; }
+}
+
+.map-label {
+  font-size: 11px;
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.confucius-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.confucius-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.confucius-card:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.confucius-card .badge {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--primary-dark);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.confucius-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.confucius-card .location {
+  font-size: 0.85rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+
+.confucius-card p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* ============================================
+   ACTIVITIES (学院活动)
+   ============================================ */
+.activities-timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.activity-item {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: start;
+}
+
+.activity-item:nth-child(even) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.activity-date {
+  min-width: 120px;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.activity-content {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.activity-content:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.activity-content h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.activity-content p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.activity-tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: rgba(139,26,26,0.08);
+  color: var(--primary);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.8rem;
+}
+
+/* ============================================
+   FAQ & CONTACT
+   ============================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.contact-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.contact-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.contact-info-item {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.2rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(139,26,26,0.03), rgba(27,58,92,0.03));
+  border-radius: 12px;
+}
+
+.contact-info-item .ci-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.contact-info-item .ci-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.contact-info-item .ci-value {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.faq-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.faq-card h3 {
+  padding: 2rem 2rem 1.5rem;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+/* ============================================
+   BACK TO TOP
+   ============================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+  z-index: 999;
+  box-shadow: 0 4px 15px rgba(139,26,26,0.3);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139,26,26,0.4);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+  color: rgba(255,255,255,0.8);
+  padding: 3rem 2rem 2rem;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer .footer-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.footer .footer-links a {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.footer .footer-links a:hover {
+  color: #fff;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 768px) {
+  .overview-grid,
+  .charts-grid,
+  .exam-container,
+  .tuimian-content,
+  .employment-grid,
+  .confucius-content,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .data-highlight-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .key-numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .path-steps {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .path-steps::before {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    height: auto;
+    right: auto;
+  }
+
+  .activity-item, .activity-item:nth-child(even) {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .hero-stats { gap: 1.5rem; }
+  .hero-stat .number { font-size: 2rem; }
+
+  .section { padding: 3rem 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .data-highlight-row { grid-template-columns: 1fr; }
+  .key-numbers { grid-template-columns: 1fr; }
+  .faculty-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-brand">CUFE 国际中文教育</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#overview">学院概况</a></li>
+    <li><a href="#faculty">师资团队</a></li>
+    <li><a href="#admission">招生数据</a></li>
+    <li><a href="#exam">考试指南</a></li>
+    <li><a href="#tuimian">推免专区</a></li>
+    <li><a href="#employment">就业发展</a></li>
+    <li><a href="#confucius">合作孔院</a></li>
+    <li><a href="#activities">学院活动</a></li>
+    <li><a href="#contact">联系我们</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="theme-toggle" id="themeToggle" title="切换暗色模式"></button>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">MASTER OF INTERNATIONAL CHINESE EDUCATION</div>
+    <h1>2027年中央财经大学<br><span class="highlight">国际中文教育硕士</span>招生</h1>
+    <p>依托中财经管学科优势，培养"中文+财经"复合型国际中文教育人才，服务国家对外开放战略</p>
+    <div class="hero-btns">
+      <a href="#admission" class="btn btn-primary">查看招生信息 &darr;</a>
+      <a href="https://sice.cufe.edu.cn" class="btn btn-outline" target="_blank">访问学院官网 &nearr;</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number" data-target="045300">045300</span>
+        <div class="label">专业代码</div>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-target="2" data-counter>2</span>
+        <div class="label">年制培养</div>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-target="100" data-counter data-suffix="%">0%</span>
+        <div class="label">就业率</div>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-target="12" data-counter>0</span>
+        <div class="label">专业教师</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OVERVIEW ===================== -->
+<section class="section" id="overview">
+  <div class="section-header reveal">
+    <span class="section-tag">ABOUT US</span>
+    <h2>学院概况</h2>
+    <p>国际文化交流学院 &mdash; 中文+财经特色，双导师制培养</p>
+  </div>
+  <div class="overview-grid">
+    <div class="overview-text reveal">
+      <h3>国际文化交流学院</h3>
+      <p>中央财经大学国际文化交流学院是学校唯一承担国际中文教育硕士培养任务的学院。学院依托中央财经大学经济学、管理学等优势学科资源，打造"中文+财经"复合型国际中文教育人才培养模式。</p>
+      <p>学院采用<strong>双导师制</strong>（校内学术导师+校外实践导师），注重理论与实践结合。实践学分要求不低于12学分，拥有巴西、希腊等海外实习基地，为学生提供充足的海外教学实践机会。</p>
+      <p>学院现有来自63个国家的376名学历生，拥有丰富的国际化教学环境和跨文化交流平台。</p>
+      <div class="feature-tags">
+        <span class="feature-tag">中文+财经</span>
+        <span class="feature-tag">双导师制</span>
+        <span class="feature-tag">海外实践基地</span>
+        <span class="feature-tag">全日制2年</span>
+        <span class="feature-tag">非定向就业</span>
+        <span class="feature-tag">财经专题课程</span>
+      </div>
+    </div>
+    <div class="key-numbers reveal">
+      <div class="key-number-card">
+        <div class="icon">&#127891;</div>
+        <span class="value" data-counter data-target="2">0</span>
+        <div class="desc">学制（年）</div>
+      </div>
+      <div class="key-number-card">
+        <div class="icon">&#128176;</div>
+        <span class="value">2万/年</span>
+        <div class="desc">学费标准</div>
+      </div>
+      <div class="key-number-card">
+        <div class="icon">&#128218;</div>
+        <span class="value" data-counter data-target="12">0</span>
+        <div class="desc">实践学分要求</div>
+      </div>
+      <div class="key-number-card">
+        <div class="icon">&#127760;</div>
+        <span class="value" data-counter data-target="63">0</span>
+        <div class="desc">留学生来源国</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FACULTY ===================== -->
+<section class="section" id="faculty" style="background: linear-gradient(180deg, rgba(139,26,26,0.02), transparent);">
+  <div class="section-header reveal">
+    <span class="section-tag">FACULTY</span>
+    <h2>师资团队</h2>
+    <p>12位专业教师，涵盖语言学、教育学、跨文化交际等多个领域</p>
+  </div>
+  <div class="faculty-grid">
+    <!-- Card 1: 李春玲 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#8B1A1A,#D4A843);">李</div>
+          <h3>李春玲</h3>
+          <div class="title">教授 / 博士生导师</div>
+          <div class="role">院长</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>李春玲 教授</h3>
+          <div class="info-item"><span class="info-label">职务</span>国际文化交流学院院长、博士生导师</div>
+          <div class="info-item"><span class="info-label">研究方向</span>汉语国际教学、现代汉语语法</div>
+          <div class="info-item"><span class="info-label">学术成果</span>主持多项国家级科研项目，出版专著17部</div>
+          <div class="info-item"><span class="info-label">经历</span>曾任沈阳师范大学国际教育学院副院长</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2: 原绍锋 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#1B3A5C,#2E5C8A);">原</div>
+          <h3>原绍锋</h3>
+          <div class="title">教授</div>
+          <div class="role">硕士生导师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>原绍锋 教授</h3>
+          <div class="info-item"><span class="info-label">职称</span>教授、硕士研究生导师</div>
+          <div class="info-item"><span class="info-label">研究方向</span>语言学及应用语言学</div>
+          <div class="info-item"><span class="info-label">教学</span>承担研究生核心课程教学工作</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3: 王国庆 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#5C0E0E,#8B1A1A);">王</div>
+          <h3>王国庆</h3>
+          <div class="title">教授</div>
+          <div class="role">硕士生导师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>王国庆 教授</h3>
+          <div class="info-item"><span class="info-label">职称</span>教授、硕士研究生导师</div>
+          <div class="info-item"><span class="info-label">研究方向</span>语言学与汉语教学研究</div>
+          <div class="info-item"><span class="info-label">教学</span>承担研究生核心课程教学工作</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 4: 陈香 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#D4A843,#8B1A1A);">陈</div>
+          <h3>陈香</h3>
+          <div class="title">副教授 / 硕士生导师</div>
+          <div class="role">副院长</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>陈香 副教授</h3>
+          <div class="info-item"><span class="info-label">职务</span>国际文化交流学院副院长</div>
+          <div class="info-item"><span class="info-label">学历</span>北京师范大学语言学及应用语言学博士(2009)</div>
+          <div class="info-item"><span class="info-label">研究方向</span>国际中文教育、学术汉语</div>
+          <div class="info-item"><span class="info-label">成果</span>主编多部HSK教材（高教出版社），曾公派至美国埃默里大学任教</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 5: 王艺璇 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#2E5C8A,#1B3A5C);">王</div>
+          <h3>王艺璇</h3>
+          <div class="title">讲师</div>
+          <div class="role">硕士生导师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>王艺璇 讲师</h3>
+          <div class="info-item"><span class="info-label">学历</span>北京语言大学博士</div>
+          <div class="info-item"><span class="info-label">研究方向</span>汉语词汇学、二语词汇教学</div>
+          <div class="info-item"><span class="info-label">教学</span>阅读课、写作课等</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 6: 韩晓明 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#8B1A1A,#5C0E0E);">韩</div>
+          <h3>韩晓明</h3>
+          <div class="title">讲师</div>
+          <div class="role">硕士生导师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>韩晓明 讲师</h3>
+          <div class="info-item"><span class="info-label">学历</span>北京大学语言学及应用语言学博士(2022)</div>
+          <div class="info-item"><span class="info-label">研究方向</span>汉语语法、国际中文教育</div>
+          <div class="info-item"><span class="info-label">成果</span>多篇CSSCI论文，主持北京市社科基金青年项目</div>
+          <div class="info-item"><span class="info-label">教学</span>课堂教学案例分析与实践、专业学术前沿</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 7: 王诚文 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#1B3A5C,#D4A843);">王</div>
+          <h3>王诚文</h3>
+          <div class="title">讲师</div>
+          <div class="role">专业教师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>王诚文 讲师</h3>
+          <div class="info-item"><span class="info-label">研究方向</span>汉语国际教育</div>
+          <div class="info-item"><span class="info-label">教学</span>承担留学生及研究生相关课程教学工作</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 8: 王琳 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#B22222,#D4A843);">王</div>
+          <h3>王琳</h3>
+          <div class="title">讲师</div>
+          <div class="role">专业教师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>王琳 讲师</h3>
+          <div class="info-item"><span class="info-label">研究方向</span>汉语国际教育</div>
+          <div class="info-item"><span class="info-label">教学</span>承担留学生及研究生相关课程教学工作</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 9: 范姝婧 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#D4A843,#2E5C8A);">范</div>
+          <h3>范姝婧</h3>
+          <div class="title">讲师</div>
+          <div class="role">专业教师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>范姝婧 讲师</h3>
+          <div class="info-item"><span class="info-label">学历</span>汉语国际教育硕士</div>
+          <div class="info-item"><span class="info-label">教学</span>中级口语、HSK辅导等课程</div>
+          <div class="info-item"><span class="info-label">经历</span>拥有丰富的海外汉语教学经历</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 10: 孙莉 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#5C0E0E,#D4A843);">孙</div>
+          <h3>孙莉</h3>
+          <div class="title">讲师</div>
+          <div class="role">专业教师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>孙莉 讲师</h3>
+          <div class="info-item"><span class="info-label">学历</span>东北师范大学汉语国际教育硕士(2019)</div>
+          <div class="info-item"><span class="info-label">教学</span>初级至高级汉语综合课、传统文化课程</div>
+          <div class="info-item"><span class="info-label">经历</span>曾在西班牙、马尔代夫担任汉语教师志愿者</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 11: 张秀红 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#2E5C8A,#8B1A1A);">张</div>
+          <h3>张秀红</h3>
+          <div class="title">讲师</div>
+          <div class="role">专业教师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>张秀红 讲师</h3>
+          <div class="info-item"><span class="info-label">研究方向</span>对外汉语教学</div>
+          <div class="info-item"><span class="info-label">教学</span>承担留学生汉语课程教学工作</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 12: 李金莲 -->
+    <div class="faculty-card reveal">
+      <div class="faculty-card-inner">
+        <div class="faculty-front">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#8B1A1A,#1B3A5C);">李</div>
+          <h3>李金莲</h3>
+          <div class="title">讲师</div>
+          <div class="role">专业教师</div>
+          <div class="hint">悬停查看详情 &rarr;</div>
+        </div>
+        <div class="faculty-back">
+          <h3>李金莲 讲师</h3>
+          <div class="info-item"><span class="info-label">研究方向</span>对外汉语教学</div>
+          <div class="info-item"><span class="info-label">教学</span>承担留学生汉语课程教学工作</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMISSION DATA ===================== -->
+<section class="section" id="admission">
+  <div class="section-header reveal">
+    <span class="section-tag">DATA</span>
+    <h2>招生数据</h2>
+    <p>历年分数线、报录比、推免数据一目了然</p>
+  </div>
+  <div class="data-highlight-row reveal">
+    <div class="data-highlight">
+      <div class="big-number" data-counter data-target="390">0</div>
+      <div class="big-label">2026年复试线</div>
+    </div>
+    <div class="data-highlight">
+      <div class="big-number">~5人</div>
+      <div class="big-label">年招生规模</div>
+    </div>
+    <div class="data-highlight">
+      <div class="big-number">60%</div>
+      <div class="big-label">推免占比</div>
+    </div>
+    <div class="data-highlight">
+      <div class="big-number">2:1</div>
+      <div class="big-label">近年报录比</div>
+    </div>
+  </div>
+  <div class="charts-grid" style="margin-top:2rem;">
+    <div class="chart-card reveal">
+      <h3>历年复试分数线趋势</h3>
+      <div class="chart-desc">2022-2026年总分变化，近年上涨趋势明显</div>
+      <canvas id="scoreChart"></canvas>
+    </div>
+    <div class="chart-card reveal">
+      <h3>报录比 & 录取人数</h3>
+      <div class="chart-desc">2019-2020年数据（含推免与统考）</div>
+      <canvas id="ratioChart"></canvas>
+    </div>
+    <div class="chart-card reveal">
+      <h3>推免 vs 统考占比 (2025)</h3>
+      <div class="chart-desc">推免3人，统考约2人，推免占比约60%</div>
+      <canvas id="pieChart"></canvas>
+    </div>
+    <div class="chart-card reveal">
+      <h3>各科分数线要求</h3>
+      <div class="chart-desc">2026年各科最低分数线</div>
+      <canvas id="subjectChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXAM GUIDE ===================== -->
+<section class="section" id="exam" style="background: linear-gradient(180deg, rgba(27,58,92,0.02), transparent);">
+  <div class="section-header reveal">
+    <span class="section-tag">EXAM</span>
+    <h2>考试指南</h2>
+    <p>初试科目、题型分布、参考书目与难度分析</p>
+  </div>
+  <div class="exam-container">
+    <div class="exam-card reveal">
+      <div class="exam-card-header">
+        <h3>354 汉语基础</h3>
+        <div class="subtitle">满分150分</div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>一、汉语语言学基础知识</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>题型：填空题、判断题、选择题</li>
+                <li>内容：现代汉语、古代汉语及语言学纲要基础知识</li>
+                <li>涵盖语音、词汇、语法等核心模块</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>二、汉语应用能力</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>语音能力题：拼音标注、选择题等</li>
+                <li>汉字能力题：错别字改正、书写等</li>
+                <li>文言文阅读：加标点、翻译或填空</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>三、汉语语言分析</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>词语辨析题</li>
+                <li>语法分析题（词性辨别、句子结构分析）</li>
+                <li>病句修改题</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>四、语言问题分析</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>论述或案例分析</li>
+                <li>结合语言学理论分析实际问题</li>
+                <li>考察综合分析能力，属于主观大题</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="exam-card reveal">
+      <div class="exam-card-header">
+        <h3>445 汉语国际教育基础</h3>
+        <div class="subtitle">满分150分</div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>一、中外文化及跨文化交际 (75分)</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>填空题：10题，每题1分</li>
+                <li>名词解释：4题，每题5分</li>
+                <li>简答题：2题，每题10分</li>
+                <li>分析题：1题，15分</li>
+                <li>重点考察《中国文化要略》《跨文化交际学概论》</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>二、语言教学基础知识 (45分)</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>选择题：5题，每题1分</li>
+                <li>术语解释：4题，每题5分</li>
+                <li>论述题：2题，每题10分</li>
+                <li>教学实践题：1题，15分</li>
+                <li>参考书目：《对外汉语教育学引论》</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>三、案例分析与写作 (30分)</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <ul>
+                <li>根据材料撰写800字左右的案例分析文章</li>
+                <li>结合教学理论分析实际教学案例</li>
+                <li>体现问题解决能力，是拉分关键</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 参考书目 -->
+  <div class="books-section reveal">
+    <h3>参考书目推荐</h3>
+    <div class="book-list">
+      <div class="book-item">
+        <div class="book-icon">&#128214;</div>
+        <div class="book-info">
+          <h4>《现代汉语》(增订六版)</h4>
+          <p>黄伯荣、廖序东 / 高等教育出版社</p>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-icon">&#128214;</div>
+        <div class="book-info">
+          <h4>《语言学纲要》(修订版)</h4>
+          <p>叶蜚声、徐通锵 / 北京大学出版社</p>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-icon">&#128214;</div>
+        <div class="book-info">
+          <h4>《中国文化要略》(第4版)</h4>
+          <p>程裕祯 / 外语教学与研究出版社</p>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-icon">&#128214;</div>
+        <div class="book-info">
+          <h4>《对外汉语教育学引论》</h4>
+          <p>刘珣 / 北京语言大学出版社</p>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-icon">&#128214;</div>
+        <div class="book-info">
+          <h4>《跨文化交际学概论》</h4>
+          <p>胡文仲 / 外语教学与研究出版社</p>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-icon">&#128214;</div>
+        <div class="book-info">
+          <h4>《古代汉语》(校订重排本)</h4>
+          <p>王力 / 中华书局</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 难度雷达图 -->
+  <div class="radar-section reveal">
+    <h3>各维度难度评估</h3>
+    <canvas id="radarChart" style="max-height:350px;"></canvas>
+  </div>
+</section>
+
+<!-- ===================== TUIMIAN ===================== -->
+<section class="section" id="tuimian">
+  <div class="section-header reveal">
+    <span class="section-tag">RECOMMENDATION</span>
+    <h2>推免专区</h2>
+    <p>推免生是主要招生渠道，占比约60%</p>
+  </div>
+  <div class="tuimian-content">
+    <div class="reveal">
+      <h3 style="font-size:1.2rem;margin-bottom:1.5rem;">推免申请流程</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">6月-8月</div>
+          <h4>夏令营/预推免报名</h4>
+          <p>关注学院官网通知，在线提交申请材料</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time">9月中旬</div>
+          <h4>获取推免资格</h4>
+          <p>由本科院校确认推免资格，获得推免名额</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time">9月下旬</div>
+          <h4>填报志愿 & 复试</h4>
+          <p>在推免系统填报中央财经大学，参加学院组织的复试考核</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time">10月</div>
+          <h4>录取确认</h4>
+          <p>通过考核后在系统中确认录取，完成推免流程</p>
+        </div>
+      </div>
+    </div>
+    <div class="tuimian-info reveal">
+      <h3>历年推免数据</h3>
+      <table class="tuimian-table">
+        <thead>
+          <tr><th>年份</th><th>推免录取</th><th>总计划</th><th>考核成绩</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2025年</td><td>3人</td><td>5人</td><td>68.2-73.4分</td></tr>
+          <tr><td>2024年</td><td>3人</td><td>5人</td><td>--</td></tr>
+          <tr><td>2020年</td><td>0人</td><td>6人</td><td>--</td></tr>
+          <tr><td>2019年</td><td>1人</td><td>7人</td><td>--</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:1.5rem;">申请基本条件</h3>
+      <ul class="condition-list">
+        <li>获得所在本科院校推免资格</li>
+        <li>本科阶段学习成绩优秀，专业排名靠前</li>
+        <li>具备良好的英语能力（CET-6或同等水平优先）</li>
+        <li>对国际中文教育有浓厚兴趣，有相关实践经历者优先</li>
+        <li>身心健康，品行良好，无违纪违规记录</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EMPLOYMENT ===================== -->
+<section class="section" id="employment" style="background: linear-gradient(180deg, rgba(139,26,26,0.02), transparent);">
+  <div class="section-header reveal">
+    <span class="section-tag">CAREER</span>
+    <h2>就业与发展</h2>
+    <p>毕业生就业率连续多年保持100%</p>
+  </div>
+  <div class="employment-grid">
+    <div class="employment-highlight reveal">
+      <div class="big-rate" data-counter data-target="100" data-suffix="%">0%</div>
+      <p>连续多年就业率</p>
+      <p style="font-size:0.9rem;opacity:0.7;margin-top:1rem;">就业去向涵盖高校、中小学、培训机构、政府机关、企业等</p>
+    </div>
+    <div class="employment-chart-card reveal">
+      <h3>就业去向分布</h3>
+      <canvas id="employmentChart"></canvas>
+    </div>
+  </div>
+  <div class="career-path reveal">
+    <h3>发展路径</h3>
+    <div class="path-steps">
+      <div class="path-step">
+        <div class="step-icon">&#127891;</div>
+        <h4>在读阶段</h4>
+        <p>课程学习 + 教学实践 + 海外实习</p>
+      </div>
+      <div class="path-step">
+        <div class="step-icon">&#127758;</div>
+        <h4>海外实践</h4>
+        <p>孔子学院任教 / 志愿者项目</p>
+      </div>
+      <div class="path-step">
+        <div class="step-icon">&#128188;</div>
+        <h4>就业选择</h4>
+        <p>高校 / 中小学 / 企业 / 政府</p>
+      </div>
+      <div class="path-step">
+        <div class="step-icon">&#127942;</div>
+        <h4>深造发展</h4>
+        <p>国内外读博 / 学术研究</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONFUCIUS INSTITUTES ===================== -->
+<section class="section" id="confucius">
+  <div class="section-header reveal">
+    <span class="section-tag">GLOBAL</span>
+    <h2>合作孔子学院</h2>
+    <p>海外教学实践基地，全球中文教育网络</p>
+  </div>
+  <div class="confucius-content">
+    <div class="world-map-container reveal">
+      <svg class="world-map-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Simplified world map outlines -->
+        <!-- North America -->
+        <path d="M50,60 Q80,40 120,50 L130,80 Q110,120 80,130 L60,110 Z" fill="rgba(139,26,26,0.08)" stroke="rgba(139,26,26,0.15)" stroke-width="1"/>
+        <!-- South America -->
+        <path d="M100,150 Q120,140 140,155 L145,200 Q130,240 110,250 L95,220 Q85,190 100,150 Z" fill="rgba(139,26,26,0.08)" stroke="rgba(139,26,26,0.15)" stroke-width="1"/>
+        <!-- Europe -->
+        <path d="M220,50 Q250,40 280,50 L285,80 Q270,100 240,95 L225,75 Z" fill="rgba(139,26,26,0.08)" stroke="rgba(139,26,26,0.15)" stroke-width="1"/>
+        <!-- Africa -->
+        <path d="M230,110 Q260,100 280,115 L275,180 Q250,210 230,200 L225,150 Z" fill="rgba(139,26,26,0.08)" stroke="rgba(139,26,26,0.15)" stroke-width="1"/>
+        <!-- Asia -->
+        <path d="M300,40 Q360,30 420,50 L430,100 Q410,130 360,120 L310,100 Q295,80 300,40 Z" fill="rgba(139,26,26,0.12)" stroke="rgba(139,26,26,0.2)" stroke-width="1"/>
+        <!-- Australia -->
+        <path d="M380,190 Q410,180 430,195 L425,220 Q400,235 385,225 Z" fill="rgba(139,26,26,0.08)" stroke="rgba(139,26,26,0.15)" stroke-width="1"/>
+
+        <!-- Beijing marker -->
+        <circle cx="380" cy="65" class="map-dot" r="6" fill="#8B1A1A"/>
+        <text x="380" y="55" class="map-label" text-anchor="middle" style="font-size:10px;fill:#8B1A1A;font-weight:700;">北京 CUFE</text>
+
+        <!-- Brazil marker -->
+        <circle cx="120" cy="200" class="map-dot" r="6" fill="#D4A843" style="animation-delay:0.5s"/>
+        <text x="120" y="215" class="map-label" text-anchor="middle" style="font-size:9px;fill:#D4A843;">巴西</text>
+
+        <!-- Greece marker -->
+        <circle cx="265" cy="80" class="map-dot" r="6" fill="#D4A843" style="animation-delay:1s"/>
+        <text x="265" y="70" class="map-label" text-anchor="middle" style="font-size:9px;fill:#D4A843;">希腊</text>
+
+        <!-- Connection lines -->
+        <line x1="380" y1="65" x2="120" y2="200" stroke="var(--gold)" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+        <line x1="380" y1="65" x2="265" y2="80" stroke="var(--gold)" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="confucius-cards reveal">
+      <div class="confucius-card">
+        <span class="badge">全球示范孔院</span>
+        <h3>巴西伯南布哥大学孔子学院</h3>
+        <div class="location">&#128205; 巴西 累西腓</div>
+        <p>巴西唯一的全球示范孔子学院。承担中文教学和文化传播职能，与累西腓市就业辅导中心合作开设汉语课程，服务当地社区。每年接收中财大志愿者赴巴西任教，任期一学年，提供生活津贴和保险。</p>
+      </div>
+      <div class="confucius-card">
+        <span class="badge">合作孔院</span>
+        <h3>希腊色萨利大学孔子学院</h3>
+        <div class="location">&#128205; 希腊 沃洛斯</div>
+        <p>中央财经大学与希腊色萨利大学共建的孔子学院，为研究生提供海外教学实践平台，促进中希文化交流，是学院重要的海外实习基地之一。</p>
+      </div>
+      <div class="confucius-card">
+        <h3>志愿者项目</h3>
+        <div class="location">&#127758; 面向全球</div>
+        <p>学院定期招募国家公派出国教师及国际中文教育志愿者，面向在校本科生和研究生选拔。要求具备汉语教学能力、跨文化交际能力及中华才艺特长。2026年志愿者项目已派出学生赴巴西任教。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACTIVITIES ===================== -->
+<section class="section" id="activities" style="background: linear-gradient(180deg, rgba(212,168,67,0.03), transparent);">
+  <div class="section-header reveal">
+    <span class="section-tag">EVENTS</span>
+    <h2>学院活动</h2>
+    <p>丰富多彩的品牌活动与文化交流项目</p>
+  </div>
+  <div class="activities-timeline">
+    <div class="activity-item reveal">
+      <div class="activity-date">品牌活动</div>
+      <div class="activity-content">
+        <h4>国际文化节</h4>
+        <p>学院年度品牌活动，汇聚63个国家的留学生，展示各国文化、美食、歌舞，促进中外文化交流互鉴。</p>
+        <span class="activity-tag">年度活动</span>
+      </div>
+    </div>
+    <div class="activity-item reveal">
+      <div class="activity-date">语言竞赛</div>
+      <div class="activity-content">
+        <h4>"汉语之星"大赛</h4>
+        <p>面向留学生的汉语综合能力竞赛，检验学习成果，激发学习热情。学生作品曾获央视"汉语桥"配音比赛银奖。</p>
+        <span class="activity-tag">荣誉赛事</span>
+      </div>
+    </div>
+    <div class="activity-item reveal">
+      <div class="activity-date">文化体验</div>
+      <div class="activity-content">
+        <h4>"感知中国"系列活动</h4>
+        <p>组织国际学生参与书法、剪纸、国画等中华传统文化体验课程，多次被《人民日报》等主流媒体报道。</p>
+        <span class="activity-tag">媒体关注</span>
+      </div>
+    </div>
+    <div class="activity-item reveal">
+      <div class="activity-date">就业服务</div>
+      <div class="activity-content">
+        <h4>"薪火相传"就业交流会</h4>
+        <p>邀请优秀校友分享教师岗位求职技巧，涵盖简历撰写、教学试讲策略等实用内容。</p>
+        <span class="activity-tag">2026年</span>
+      </div>
+    </div>
+    <div class="activity-item reveal">
+      <div class="activity-date">招生宣讲</div>
+      <div class="activity-content">
+        <h4>全国高校招生巡讲</h4>
+        <p>2025年赴四川师范大学、西南交通大学、成都信息工程大学等多所高校开展招生宣讲，提供政策解读与备考指导。</p>
+        <span class="activity-tag">2025年</span>
+      </div>
+    </div>
+    <div class="activity-item reveal">
+      <div class="activity-date">校企合作</div>
+      <div class="activity-content">
+        <h4>"访企拓岗"专项座谈</h4>
+        <p>与森特士兴集团等企业合作，为国际学生搭建实习就业平台，推动跨文化人才与企业需求精准对接。</p>
+        <span class="activity-tag">就业拓展</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT & FAQ ===================== -->
+<section class="section" id="contact">
+  <div class="section-header reveal">
+    <span class="section-tag">CONTACT</span>
+    <h2>联系我们 & 常见问题</h2>
+    <p>有任何疑问，欢迎联系学院招生办</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <h3>联系方式</h3>
+      <div class="contact-info-item">
+        <div class="ci-icon">&#127963;</div>
+        <div>
+          <div class="ci-label">学院地址</div>
+          <div class="ci-value">北京市海淀区学院南路39号 中央财经大学</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">&#128231;</div>
+        <div>
+          <div class="ci-label">留学生办公室</div>
+          <div class="ci-value">lxs@cufe.edu.cn</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">&#128231;</div>
+        <div>
+          <div class="ci-label">国际交流办公室</div>
+          <div class="ci-value">iso@cufe.edu.cn</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">&#128222;</div>
+        <div>
+          <div class="ci-label">咨询电话</div>
+          <div class="ci-value">86-010-62288286 / 62288007</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">&#127760;</div>
+        <div>
+          <div class="ci-label">学院官网</div>
+          <div class="ci-value"><a href="https://sice.cufe.edu.cn" target="_blank" style="color:var(--primary);">sice.cufe.edu.cn</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="faq-card reveal">
+      <h3>常见问题</h3>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>该专业学费是多少？</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">学费约2万元/年，全日制2年制，总学费约4万元。属于专业学位硕士中学费较低的专业。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>推免和统考分别招多少人？</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">近年总招生计划约5人，推免约3人（占60%），留给统考生的名额通常为2-3个。建议有推免资格的同学优先考虑推免渠道。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>备考建议目标分数是多少？</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">近年分数线波动较大（350-390分），2026年高达390分。建议以380分以上为安全目标备考，重点关注专业课的提分。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>有哪些海外实习机会？</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">主要海外实践基地包括巴西伯南布哥大学孔子学院（全球示范孔院）和希腊色萨利大学孔子学院。此外还有国家公派教师和国际中文教育志愿者项目，提供生活津贴和保险。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <span>该专业与其他学校汉硕有何不同？</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-body">中央财经大学的最大特色是"中文+财经"复合培养模式，依托学校经管学科优势开设财经专题模块课程。毕业生不仅具备中文教学能力，还具有财经领域知识背景，在就业市场上具有差异化竞争优势。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <p>中央财经大学 国际文化交流学院 &copy; 2027</p>
+  <p style="font-size:0.8rem;opacity:0.6;">本页面为招生信息展示页，具体招生政策以学校官方通知为准</p>
+  <div class="footer-links">
+    <a href="https://sice.cufe.edu.cn" target="_blank">学院官网</a>
+    <a href="https://gs.cufe.edu.cn" target="_blank">研究生院</a>
+    <a href="https://www.cufe.edu.cn" target="_blank">学校主页</a>
+  </div>
+</footer>
+
+<!-- ===================== BACK TO TOP ===================== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+(function() {
+  'use strict';
+
+  // ---- Particles ----
+  const particlesEl = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    particlesEl.appendChild(p);
+  }
+
+  // ---- Navbar scroll ----
+  const navbar = document.getElementById('navbar');
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    backToTop.classList.toggle('visible', window.scrollY > 500);
+  });
+
+  // ---- Active nav link ----
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observerNav = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observerNav.observe(s));
+
+  // ---- Mobile menu ----
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // ---- Theme toggle ----
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const t = document.documentElement.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('theme', t);
+    // Rebuild charts with new colors
+    setTimeout(rebuildCharts, 100);
+  });
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  // ---- Reveal on scroll ----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ---- Counter animation ----
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-target'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        if (isNaN(target)) return;
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = current + suffix;
+        }, 25);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+  // ---- Charts ----
+  function getChartColors() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      text: isDark ? '#E8E8E8' : '#2C2C2C',
+      grid: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+      primary: '#8B1A1A',
+      primaryLight: 'rgba(139,26,26,0.2)',
+      accent: '#1B3A5C',
+      gold: '#D4A843',
+      goldLight: 'rgba(212,168,67,0.3)',
+    };
+  }
+
+  let charts = {};
+
+  function buildCharts() {
+    const c = getChartColors();
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { labels: { color: c.text, font: { size: 12 } } }
+      }
+    };
+
+    // Score trend
+    charts.score = new Chart(document.getElementById('scoreChart'), {
+      type: 'line',
+      data: {
+        labels: ['2022', '2023', '2024', '2025(参考)', '2026'],
+        datasets: [{
+          label: '复试总分线',
+          data: [362, 357, 350, 370, 390],
+          borderColor: c.primary,
+          backgroundColor: c.primaryLight,
+          fill: true,
+          tension: 0.4,
+          pointRadius: 6,
+          pointBackgroundColor: c.primary,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+        }]
+      },
+      options: {
+        ...commonOptions,
+        scales: {
+          y: { min: 330, max: 410, ticks: { color: c.text }, grid: { color: c.grid } },
+          x: { ticks: { color: c.text }, grid: { color: c.grid } }
+        }
+      }
+    });
+
+    // Ratio chart
+    charts.ratio = new Chart(document.getElementById('ratioChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2019年', '2020年'],
+        datasets: [
+          { label: '报考人数', data: [19, 12], backgroundColor: c.accent, borderRadius: 8 },
+          { label: '统考录取', data: [6, 6], backgroundColor: c.primary, borderRadius: 8 },
+          { label: '推免录取', data: [1, 0], backgroundColor: c.gold, borderRadius: 8 },
+        ]
+      },
+      options: {
+        ...commonOptions,
+        scales: {
+          y: { ticks: { color: c.text }, grid: { color: c.grid } },
+          x: { ticks: { color: c.text }, grid: { color: c.grid } }
+        }
+      }
+    });
+
+    // Pie chart
+    charts.pie = new Chart(document.getElementById('pieChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['推免录取 (3人)', '统考录取 (2人)'],
+        datasets: [{
+          data: [3, 2],
+          backgroundColor: [c.primary, c.gold],
+          borderWidth: 0,
+          hoverOffset: 10,
+        }]
+      },
+      options: {
+        ...commonOptions,
+        cutout: '55%',
+      }
+    });
+
+    // Subject chart
+    charts.subject = new Chart(document.getElementById('subjectChart'), {
+      type: 'bar',
+      data: {
+        labels: ['政治 (100分)', '英语 (100分)', '354汉语基础 (150分)', '445教育基础 (150分)'],
+        datasets: [{
+          label: '2026年最低分数线',
+          data: [48, 48, 72, 72],
+          backgroundColor: [c.accent, c.accent, c.primary, c.primary],
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        ...commonOptions,
+        indexAxis: 'y',
+        scales: {
+          x: { ticks: { color: c.text }, grid: { color: c.grid } },
+          y: { ticks: { color: c.text, font: { size: 11 } }, grid: { color: c.grid } }
+        },
+        plugins: { ...commonOptions.plugins, legend: { display: false } }
+      }
+    });
+
+    // Radar chart
+    charts.radar = new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: ['现代汉语', '古代汉语', '语言学理论', '中国文化', '教学理论', '跨文化交际', '案例分析'],
+        datasets: [{
+          label: '题目难度 (1-5)',
+          data: [3.5, 2.5, 3, 3.5, 3, 2.5, 4],
+          backgroundColor: 'rgba(139,26,26,0.15)',
+          borderColor: c.primary,
+          pointBackgroundColor: c.primary,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+        }, {
+          label: '分值占比',
+          data: [4, 2, 3, 4, 3.5, 2.5, 3.5],
+          backgroundColor: 'rgba(212,168,67,0.15)',
+          borderColor: c.gold,
+          pointBackgroundColor: c.gold,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+        }]
+      },
+      options: {
+        ...commonOptions,
+        scales: {
+          r: {
+            min: 0, max: 5,
+            ticks: { color: c.text, backdropColor: 'transparent', stepSize: 1 },
+            grid: { color: c.grid },
+            angleLines: { color: c.grid },
+            pointLabels: { color: c.text, font: { size: 12 } }
+          }
+        }
+      }
+    });
+
+    // Employment chart
+    charts.employment = new Chart(document.getElementById('employmentChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['中小学教师', '高校/研究机构', '培训机构', '政府机关', '企业', '继续深造'],
+        datasets: [{
+          data: [30, 20, 15, 10, 10, 15],
+          backgroundColor: ['#8B1A1A', '#1B3A5C', '#D4A843', '#2E5C8A', '#B22222', '#5C0E0E'],
+          borderWidth: 0,
+          hoverOffset: 10,
+        }]
+      },
+      options: {
+        ...commonOptions,
+        cutout: '50%',
+      }
+    });
+  }
+
+  function rebuildCharts() {
+    Object.values(charts).forEach(ch => ch.destroy());
+    charts = {};
+    buildCharts();
+  }
+
+  buildCharts();
+
+  // ---- Accordion ----
+  window.toggleAccordion = function(btn) {
+    const item = btn.parentElement;
+    const content = item.querySelector('.accordion-content');
+    const isOpen = item.classList.contains('open');
+
+    // Close siblings
+    item.parentElement.querySelectorAll('.accordion-item.open').forEach(other => {
+      if (other !== item) {
+        other.classList.remove('open');
+        other.querySelector('.accordion-content').style.maxHeight = '0';
+      }
+    });
+
+    if (isOpen) {
+      item.classList.remove('open');
+      content.style.maxHeight = '0';
+    } else {
+      item.classList.add('open');
+      content.style.maxHeight = content.scrollHeight + 'px';
+    }
+  };
+
+  // ---- Mobile faculty card click to flip ----
+  if ('ontouchstart' in window) {
+    document.querySelectorAll('.faculty-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
